@@ -1,0 +1,143 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Registration Form</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+<h2>Create Account</h2>
+<p class="subtitle">Please fill in all required fields</p>
+
+<form action="signup.php" method="POST" id="signupForm" onsubmit="return validateForm();">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="name" name="name"placeholder="enter your name">
+<small class="error" id="nameErr">Please enter your name</small>
+</div>
+
+<div class="form-group">
+<label>CNIC</label>
+<input type="text" id="cnic" name="cnic" placeholder="xxxxx-xxxxxxx-x">
+<small class="error" id="cnicErr">Please enter your CNIC</small>
+</div>
+
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="dob" name="dob">
+<small class="error" id="dobErr">Please select your date of birth</small>
+</div>
+
+<div class="form-group">
+<label>Mobile</label>
+<input type="text" id="phone" name="phone" placeholder="03xxxxxxxxx">
+<small class="error" id="phoneErr">Please enter your phone number</small>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="text" id="email" name="email"placeholder="enter your email">
+<small class="error" id="emailErr">Please enter your email</small>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<div class="password-wrap">
+<input type="password" id="pass" name="pass"placeholder="enter a password">
+<button type="button" class="toggle-btn" onclick="togglePass('pass', this)">Show</button>
+</div>
+<small class="error" id="passErr">Please enter your password</small>
+</div>
+
+<div class="form-group">
+<label>Confirm Password</label>
+<div class="password-wrap">
+<input type="password" id="cpass" name="cpass"placeholder="confirm password">
+<button type="button" class="toggle-btn" onclick="togglePass('cpass', this)">Show</button>
+</div>
+<small class="error" id="cpassErr">Please confirm your password</small>
+</div>
+
+<button type="submit" class="btn">Register</button>
+</form>
+
+<div class="login-link">
+Already have an account? <a href="login.html">Login</a>
+</div>
+</div>
+
+<script>
+// Validation function
+function validateForm(){
+let valid = true;
+const fields = [
+{id:"name", err:"nameErr"},
+{id:"cnic", err:"cnicErr"},
+{id:"dob", err:"dobErr"},
+{id:"phone", err:"phoneErr"},
+{id:"email", err:"emailErr"},
+{id:"pass", err:"passErr"},
+{id:"cpass", err:"cpassErr"}
+];
+
+fields.forEach(f=>{
+const el = document.getElementById(f.id);
+const err = document.getElementById(f.err);
+if(el.value.trim() === ""){
+err.style.display = "block";
+el.classList.add("invalid");
+el.classList.remove("valid");
+valid = false;
+}else{
+err.style.display = "none";
+el.classList.remove("invalid");
+el.classList.add("valid");
+}
+});
+
+// Password match check
+const pass = document.getElementById("pass").value;
+const cpass = document.getElementById("cpass").value;
+if(pass !== cpass && cpass !== ""){
+document.getElementById("cpassErr").innerText = "Passwords do not match";
+document.getElementById("cpassErr").style.display = "block";
+document.getElementById("cpass").classList.add("invalid");
+valid = false;
+}
+return valid;
+}
+
+// Toggle password show/hide
+function togglePass(id, btn){
+const input = document.getElementById(id);
+if(input.type==="password"){
+input.type="text";
+btn.innerText="Hide";
+}else{
+input.type="password";
+btn.innerText="Show";
+}
+}
+
+// Limit mobile 11 digits
+const phone = document.getElementById("phone");
+phone.addEventListener("input",()=>{
+phone.value = phone.value.replace(/\D/g,'').slice(0,11);
+});
+
+// Limit CNIC 13 digits + format
+const cnic = document.getElementById("cnic");
+cnic.addEventListener("input",()=>{
+cnic.value = cnic.value.replace(/\D/g,'')
+.slice(0,13)
+.replace(/^(\d{5})(\d{7})(\d{1})$/,"$1-$2-$3");
+});
+</script>
+
+</body>
+</html>
